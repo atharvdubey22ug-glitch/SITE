@@ -490,7 +490,7 @@ figure.fig .zoom:hover{background:var(--accent);opacity:1;}
   transition:background .3s ease,color .3s ease;}
 .l3.on b{background:var(--accent);color:#fff;border-color:var(--accent);}
 
-.steps{list-style:none;margin:20px 0 0;border-top:2px solid var(--edge);counter-reset:st -1;
+.steps{list-style:none;margin:20px 0 0;border-top:2px solid var(--edge);counter-reset:st;
   transition:border-color .6s ease;}
 .steps li{counter-increment:st;display:flex;align-items:baseline;gap:12px;padding:8px 0 8px 9px;
   border-bottom:1px solid rgba(128,128,128,.35);border-left:4px solid transparent;
@@ -498,16 +498,9 @@ figure.fig .zoom:hover{background:var(--accent);opacity:1;}
   transition:color .3s ease,border-color .3s ease,background .3s ease;}
 .steps li::before{content:counter(st);flex:none;width:1.1em;font-family:'IBM Plex Mono',monospace;
   font-size:11px;font-weight:600;letter-spacing:.06em;}
-.steps li.done{color:var(--ink);}
-.steps li.done::before{content:'\2713';color:var(--accent);}
-.steps li.cur{color:var(--ink);font-weight:700;border-left-color:var(--accent);background:rgba(128,128,128,.10);}
+.stepshead{margin-top:24px;font-size:19px;line-height:1.2;}
 .stepbar{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
 .stepbar a{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;}
-button.tbtn{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
-  font-weight:600;line-height:1.2;color:var(--ink);background:var(--panel);border:2px solid var(--edge);
-  padding:8px 12px;cursor:pointer;box-shadow:4px 4px 0 var(--edge);
-  transition:transform .18s ease,box-shadow .18s ease,background .25s ease,color .25s ease;}
-button.tbtn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--edge);background:var(--accent);color:#fff;}
 
 .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:20px;border:2px solid var(--edge);
   transition:border-color .6s ease;}
@@ -543,7 +536,7 @@ button.tbtn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--edge);
 </div>
 
 <div id="folio" class="chrome">
-  Application note AN-01<br>Geometry from source CAD<br>MMXXVI
+  Application note AN-01<br>MMXXVI
 </div>
 
 <div id="readout" class="chrome">
@@ -591,19 +584,18 @@ button.tbtn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--edge);
         <p>XY&nbsp;One proved that a printed flexure can move in nanometres. This body is what happened next: a cross-shaped base that bolts flat to a table, a closed frame around the slide holder, and printed rods running either side of each lead screw so the drive block cannot yaw as it travels.</p>
         <p>It still comes off the bed in one piece. We fit the two motors and check both axes before it ships.</p>
       </div>
-      <ol class="steps" id="asmSteps" aria-label="How we build it">
-        <li>Print the body: one piece, flexures included</li>
-        <li>Drop an M3 nut into each housing</li>
-        <li>Lead screw into the coupler cap, washer on</li>
-        <li>Thread the screw into the captured nut</li>
-        <li>Push the coupler cup onto the motor shaft</li>
-        <li>Slide the motor on, two M3 screws each</li>
+      <h3 class="stepshead">How we build and test yours</h3>
+      <ol class="steps">
+        <li>Adapted to your setup, if you asked for a custom build</li>
+        <li>Printed to order, body and flexures in one piece</li>
+        <li>Motors and drive hardware fitted by us</li>
+        <li>Both axes driven and checked with their own electronics</li>
+        <li>Packed and shipped, ready to bolt down</li>
       </ol>
       <div class="stepbar">
-        <button type="button" class="tbtn" id="asmReplay">Replay</button>
         <a href="./shop.html">Request a quote&nbsp;&rarr;</a>
       </div>
-      <p class="figcap"><b>Fig. 5</b> &mdash; The body prints as a single piece, then we fit the two drives, both axes at once. The body turns translucent while parts go inside it. Yours arrives with all of this done.</p>
+      <p class="figcap"><b>Fig. 5</b> &mdash; The body prints as a single piece, then the motors go on. Yours arrives with all of this done.</p>
     </div></div>
   </section>
 
@@ -614,7 +606,7 @@ button.tbtn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--edge);
       <h2>It bends instead of sliding.</h2>
       <div class="copy">
         <p>The slide holder hangs on folded flexure beams and nothing else. Each drive block is tied to the frame by thin blades that bend, so it travels in a straight line along its own lead screw and resists every other direction. No friction to overcome, no backlash to unwind, nothing to shim into alignment by hand.</p>
-        <p>That is the trade the stage makes. Give up long travel, and precision stops being a machining problem. It becomes a printing problem &mdash; and printing is within reach of any lab.</p>
+        <p>That is the trade the stage makes. Give up long travel, and precision stops being a machining problem. It becomes a printing problem &mdash; and that is the part we have spent our time on.</p>
       </div>
       <div class="legend" role="img" aria-label="Colour key: the frame is dark and stays still, the blades are yellow and bend, the platform and drive block are light and move.">
         <div class="lg-frame"><i></i><b>Frame</b><span>Stays still</span></div>
@@ -887,7 +879,7 @@ button.tbtn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--edge);
       <div class="faq">
         <details open>
           <summary>How can a 3D print position to 20 nanometres?</summary>
-          <p>Because nothing slides. The stage moves by bending 0.5 mm blades of plastic, and a blade under load deflects by an amount set by its geometry, not by its surface finish. Layer lines and printer tolerance would wreck a sliding bearing; they barely matter to a flexure. Precision moves from the machine shop into the design, and the design is what we have spent our time on.</p>
+          <p>Because nothing slides. The stage moves by bending 0.5 mm blades of plastic, and a blade under load deflects by an amount set by its geometry, not by its surface finish. Layer lines and printer tolerance would wreck a sliding bearing; they barely matter to a flexure. Precision moves from the machine shop into the design, and the design is where our work goes.</p>
         </details>
         <details>
           <summary>What is the difference between resolved and repeatable?</summary>
@@ -1110,8 +1102,7 @@ const G_LO  = [-69.721, 0.0, -70.2325], G_RNG = [139.442, 51.876, 140.465];
 const PRINTED_FACES = 13604;
 </script>
 <script>
-/* ════════ DRIVE HARDWARE, tessellated from "XY Lab.step" (the assembly CAD in
-   the XY-Stage-files repository) and aligned to the stage body above.
+/* ════════ DRIVE HARDWARE, aligned to the stage body above.
    Positions are uint16-quantised over each part's own bbox.              */
 const HWDATA = {
   capZ:{lo:[-11.124,13.219,16.169],rng:[9.113,9.113,6.100],p:"AAD8fwAAAAD8f///eQIDZwAAeQIDZ///eQL1mAAAeQL1mP//vwkFTwAAvwkFT///vwn6sAAAvwn6sP//kxXjOAAAkxXjOP//kxUcxwAAkxUcx///gCV5JQAAgCV5Jf//gCV/2gAAgCV/2v//GTP8f/M+GTP8f///ljT8cPM+ljT8cP//ljT8jvM+ljT8jv//4ziTFQAA4ziTFf//4zhs6gAA4zhs6v//+DiTYvM++DiTYv//+DhsnfM++Dhsnf//FEBCVfM+FEBCVf//FEC2qvM+FEC2qv//1Ef8fwAA1Ef8f/M+5kgHdQAA5kgHdfM+5kjxigAA5kjxivM+oUmhSfM+oUmhSf//oUletvM+oUletv//GUx/agAAGUx/avM+GUyAlQAAGUyAlfM+BU+/CQAABU+/Cf//BU9A9gAABU9A9v//TFHGYAAATFHGYPM+TFEynwAATFEyn/M+SVUMQPM+SVUMQP//SVXrv/M+SVXrv///SlhDWAAASlhDWPM+Sli8pwAASli8p/M+zWBFUQAAzWBFUfM+zWCzrgAAzWCzrvM+k2LxOPM+k2LxOP//k2IHx/M+k2IHx///CmdyAgAACmdyAv//CmeG/QAACmeG/f//f2oZTAAAf2oZTPM+f2rmswAAf2rms/M+A3GWNPM+A3GWNP//A3Fpy/M+A3Fpy///DnXmSAAADnXmSPM+DnUZtwAADnUZt/M+A4AAAAAAA4AAAP//A4AZM/M+A4AZM///A4DNRwAAA4DNR/M+A4AruAAAA4AruPM+A4DmzPM+A4DmzP//A4D//wAAA4D/////+IrmSAAA+IrmSPM++IoZtwAA+IoZt/M+A4+WNPM+A4+WNP//A49py/M+A49py///gJUZTAAAgJUZTPM+gJXmswAAgJXms/M+/JhyAgAA/JhyAv///JiG/QAA/JiG/f//bJ3xOPM+bJ3xOP//bJ0Hx/M+bJ0Hx///OZ9FUQAAOZ9FUfM+OZ+zrgAAOZ+zrvM+vKdDWAAAvKdDWPM+vKe8pwAAvKe8p/M+vaoMQPM+vaoMQP//varrv/M+varrv///uq7GYAAAuq7GYPM+uq4ynwAAuq4yn/M++rC/CQAA+rC/Cf//+rBA9gAA+rBA9v//7bN/agAA7bN/avM+7bOAlQAA7bOAlfM+XrahSfM+XrahSf//XrZetvM+XrZetv//GbcHdQAAGbcHdfM+GbfxigAAGbfxivM+Mrj8fwAAMrj8f/M+879CVfM+879CVf//87+2qvM+87+2qv//DseTYvM+DseTYv//DsdsnfM+Dsdsnf//HMeTFQAAHMeTFf//HMds6gAAHMds6v//cMv8cPM+cMv8cP//cMv8jvM+cMv8jv//5sz8f/M+5sz8f///htp5JQAAhtp5Jf//htp/2gAAhtp/2v//bOrjOAAAbOrjOP//bOocxwAAbOocx///QPYFTwAAQPYFT///QPb6sAAAQPb6sP//jf0DZwAAjf0DZ///jf31mAAAjf31mP/////8fwAA///8f///",i:"AwABAAAAAwAAAAIABwACAAYABwADAAIACwAGAAoACwAKAA4ACwAHAAYADwALAA4AGQAOABgAGQAYADIAGQAPAA4AMwAZADIASwAyAEoASwBKAFoASwAzADIAWwBLAFoAcwBbAFoAcwBaAHIAiwBzAHIAiwByAIoAiwCKAKQApQCLAKQArwClAKQArwCkAK4AswCvAK4AswCuALIAswCyALYAtwCzALYAuwC3ALYAuwC2ALoAvwC7ALoAvwC6AL4AvwC+ALwAvQC/ALwAuQC9ALwAuQC8ALgAtQC5ALgAtQC4ALQAtQC0ALAAsQC1ALAApwCxALAApwCwAKYAjQCnAKYAjQCmAIwAdQCMAHQAdQB0AGQAdQCNAIwAZQB1AGQATQBkAEwATQBlAGQANQBMADQANQBNAEwAGwA0ABoAGwA1ADQAEQAaABAAEQAbABoADQAQAAwADQARABAACQAMAAgACQAIAAQACQANAAwABQAJAAQAAQAEAAAAAQAFAAQAnwC1ALEAnwCxAJUAhQCxAKcAhQCnAI0AhQCVALEAowC5ALUAowC1AJ8AeQCFAI0AqwC9ALkAqwC5AKMAbQCNAHUAbQB5AI0ArQC7AL8ArQC/AL0ArQC9AKsAYwB1AGUAYwBtAHUAqQC3ALsAqQC7AK0AVQBlAE0AVQBjAGUAoQC3AKkASQBVAE0ASQBNADUAswC3AKEAnQCzAKEAPQA1ABsAPQBJADUArwCzAJ0ArwCdAJMALQA9ABsAEQAtABsAIwAtABEApQCvAJMApQCTAIMADQAjABEAiwClAIMAiwCDAHcACQAjAA0ACQAfACMACQAXAB8AcwB3AGsAcwCLAHcABQAXAAkAAQATABcAAQAXAAUAWwBrAF0AWwBzAGsASwBbAF0ASwBdAFMAAwAVABMAAwAdABUAAwATAAEABwAdAAMAMwBTAEcAMwBLAFMACwAhAB0ACwAdAAcAGQAzAEcAGQBHADsADwArACEADwA7ACsADwAhAAsADwAZADsAiACwALQAiACAALAAfACmALAAfACMAKYAfACwAIAAkAC0ALgAkACIALQAcACMAHwAmAC4ALwAmACQALgAaAB0AIwAaACMAHAAmgC8AL4AmgCYALwAYABkAHQAYAB0AGgAlgCaAL4AlgC+ALoAWABMAGQAWABkAGAAjgCWALoAjgC6ALYAUABMAFgAUAA0AEwAhgC2ALIAhgCOALYARAA0AFAARAAaADQAfgCGALIArgB+ALIAEAAaAEQAEABEAEAAegB+AK4ApAB6AK4ADAAQAEAADABAADgADAA4ADAAigBuAHoAigB6AKQACAAMADAAcgBmAG4AcgBuAIoABAAIADAABAAwACgABAAoACQAAAAEACQAWgBeAGYAWgBmAHIASgBOAFYASgBWAF4ASgBeAFoAAgAkACYAAgAmAC4AAgAAACQABgACAC4AMgBCAE4AMgBOAEoACgAuADYACgA2AD4ACgAGAC4AGAA+AEIAGABCADIADgA+ABgADgAKAD4AFQASABMAFQAUABIAHQAcABQAHQAUABUAIQAgABwAIQAcAB0AKwAqACAAKwAgACEAOwA6ACoAOwAqACsARwBGADoARwA6ADsAUwBSAEYAUwBcAFIAUwBGAEcAXQBcAFMAawBcAF0AawBqAFwAdwBqAGsAdwB2AGoAgwB2AHcAgwCCAHYAkwCCAIMAkwCSAIIAnQCSAJMAnQCcAJIAoQCcAJ0AoQCgAJwAqQCgAKEAqQCoAKAArQCoAKkArQCsAKgAqwCsAK0AqwCqAKwAowCqAKsAowCiAKoAnwCiAKMAnwCeAKIAnwCUAJ4AlQCUAJ8AlQCEAJQAhQCEAJUAeQCEAIUAeQB4AIQAeQBsAHgAbQBsAHkAYwBiAGwAYwBsAG0AVQBUAGIAVQBiAGMASQBIAFQASQA8AEgASQBUAFUAPQA8AEkALQAsADwALQA8AD0AIwAiACwAIwAeACIAIwAsAC0AHwAeACMAFwAWAB4AFwAeAB8AEwASABYAEwAWABcAJQAmACQAJwAmACUALwAuACYALwAmACcANwA2AC4ANwA+ADYANwAuAC8APwA+ADcAQwBCAD4AQwA+AD8ATwBOAEIATwBCAEMAVwBWAE4AVwBeAFYAVwBOAE8AXwBeAFcAXwBmAF4AZwBmAF8AbwBuAGYAbwBmAGcAewB6AG4AewB+AHoAewBuAG8AfwCGAH4AfwB+AHsAhwCGAH8AjwCOAIYAjwCGAIcAlwCWAI4AlwCaAJYAlwCOAI8AmwCYAJoAmwCaAJcAmQCQAJgAmQCYAJsAkQCQAJkAiQCIAJAAiQCQAJEAgQCAAIgAgQB8AIAAgQCIAIkAfQB8AIEAcQBwAHwAcQBoAHAAcQB8AH0AaQBoAHEAYQBgAGgAYQBYAGAAYQBoAGkAWQBQAFgAWQBYAGEAUQBQAFkARQBEAFAARQBQAFEAQQBAAEQAQQBEAEUAOQA4AEAAOQBAAEEAMQAwADgAMQA4ADkAKQAoADAAKQAwADEAJQAkACgAJQAoACkAiQCeAJQAiQCUAIEAfQCUAIQAfQCBAJQAkQCiAJ4AkQCeAIkAcQCEAHgAcQB9AIQAmQCqAKIAmQCiAJEAaQB4AGwAaQBxAHgAmwCoAKwAmwCsAKoAmwCqAJkAYQBsAGIAYQBpAGwAlwCoAJsAWQBhAGIAWQBiAFQAjwCoAJcAjwCgAKgAUQBUAEgAUQBZAFQAhwCcAKAAhwCgAI8ARQBIADwARQBRAEgAfwCcAIcAkgCcAH8ALABFADwALABBAEUAggCSAH8AggB/AHsAIgBBACwAIgA5AEEAbwCCAHsAMQA5ACIAdgCCAG8AHgAxACIAagB2AG8AagBvAGcAFgAxAB4AFgApADEAEgAnACUAEgApABYAEgAlACkAXABfAFcAXABnAF8AXABqAGcAUgBcAFcAFAAnABIAHAAvACcAHAA3AC8AHAAnABQARgBXAE8ARgBSAFcAIAA/ADcAIAA3ABwAOgBDAD8AOgBPAEMAOgBGAE8AKgA6AD8AKgA/ACAA"},
@@ -2279,14 +2270,8 @@ function drawFig8(accent){
 
 /* ════════ METROLOGY CROSSHAIR ════════ */
 /* where the mechanism labels point, in model units */
-const ASM_LABEL_DRIVE = 'z';
 const FLEX_BLADE = [18, 18.3, -3.4], FLEX_FRAME = [10, 20.4, -53], FLEX_XPUSH = [28, 20.4, -26.4], FLEX_YPUSH = [-6.6, 20.4, 6];
-/* ════════ DRIVE HARDWARE + ASSEMBLY SEQUENCE ════════
-   The motors, coupler caps and coupler cups are the real parts from the
-   assembly CAD (HWDATA). Screws, nuts and washers are built here to their
-   catalogue sizes. Each part knows where it sits when assembled; the
-   sequence only ever moves it out along its own drive axis (or straight up,
-   for the nuts) and back, in the order of ASSEMBLY.md.                      */
+/* ════════ DRIVE HARDWARE ════════ */
 function hardGeo(d, deg){
   const Qp = new Uint16Array(buf(d.p)), I = new Uint16Array(buf(d.i));
   const P = new Float32Array(Qp.length);
@@ -2412,74 +2397,18 @@ Object.keys(DRIVE).forEach(k => {
   });
 });
 
-/* ---- the sequence, in seconds after the print finishes ---- */
-const ASM_END = 13.2;
-const ASM_PIN = (m => m ? +m[1] : -1)(/[?&]asm=([\d.]+)/.exec(location.search));   /* ?asm=6 holds one moment, for captures */
-const sg = (t,a,b) => ease(Math.min(1, Math.max(0, (t-a)/(b-a))));
-function asmPose(p, t){
-  if (p.d === 'x') t -= 0.3;                                  /* the second axis follows a beat behind */
-  const s2 = sg(t,3.9,5.3), s3 = sg(t,5.6,7.6), s4 = sg(t,7.9,9.1), s5 = sg(t,9.4,11.2), s6 = sg(t,11.4,12.8);
-  let a = 0, y = 0, sp = 0;
-  switch (p.kind){
-    case 'nut':    y = 30*(1 - sg(t,2.3,3.6)); break;                       /* 1  drops into its housing */
-    case 'washer': a = lerp(7,15,s2)*(1-s3); break;                        /* 2  onto the shank … */
-    case 'cap':    a = 15*(1-s3); break;
-    case 'lscrew': a = lerp(36,15,s2)*(1-s3); sp = s2*2 + s3*14; break;     /* 2  into the cap, 3  threads into the nut */
-    case 'cup':    a = lerp(45,62,s4)*(1-s5); break;                        /* 4  onto the motor shaft */
-    case 'motor':  a = 62*(1-s5); break;                                    /* 5  slides over the cap */
-    case 'mscrew': a = 62*(1-s5) + 28*(1-s6); sp = s6*12; break;            /* 5  fastened to the standoffs */
-  }
-  p.ta = a; p.ty = y; p.ts = sp;
-}
-/* 0 printing · 0.5 parts laid out · 1–5 the guide's steps · 6 assembled */
-const asmStepAt = t => t < 0 ? 0 : t < 2.3 ? 0.5 : t < 3.8 ? 1 : t < 5.5 ? 2 : t < 7.8 ? 3 : t < 9.3 ? 4 : t < 13.0 ? 5 : 6;
-const STEP_PARTS = {0.5:['nut','washer','cap','lscrew','cup','motor','mscrew'], 1:['nut'], 2:['lscrew','cap','washer'],
-                    3:['lscrew'], 4:['cup'], 5:['motor','mscrew']};
-
-let asmT = ASM_END, camE = 0, xray = 0, asmShown = -9;
-const stepEls = Array.from(document.querySelectorAll('#asmSteps li'));
-const replayBtn = document.getElementById('asmReplay');
-if (replayBtn){
-  if (reduce) replayBtn.hidden = true;
-  replayBtn.addEventListener('click', () => { if (active === PRINT_CH){ asmT = -1; startPrint(); } });
-}
-function updateAsm(dt, printing){
+/* ---- the motors fade in once the body has printed ---- */
+let hwFade = 1;
+function updateHardware(dt, printing){
   const here = active === PRINT_CH;
-  if (!here || reduce) asmT = ASM_END;
-  else if (ASM_PIN >= 0) asmT = ASM_PIN;
-  else if (printing) asmT = -1;
-  else if (asmT < 0) asmT = 0;
-  else asmT = Math.min(ASM_END, asmT + dt);
-
-  const hidden = asmT < 0, op = here ? (hidden ? 0 : sg(asmT, 0, 0.9)) : S.motors;
-  const tr = op < 0.995;
+  hwFade = !here || reduce ? 1 : printing ? 0 : Math.min(1, hwFade + dt/0.9);
+  const op = here ? ease(hwFade) : S.motors, tr = op < 0.995;
   for (let i=0;i<hwMats.length;i++){ const m = hwMats[i];
     if (m.transparent !== tr){ m.transparent = tr; m.needsUpdate = true; } m.opacity = op; }
   hw.visible = op > 0.02;
-
-  const kk = hidden ? 1 : Math.min(1, 9*dt);
   for (let i=0;i<PARTS.length;i++){
-    const p = PARTS[i]; asmPose(p, Math.max(0, asmT));
-    p.a += (p.ta-p.a)*kk; p.y += (p.ty-p.y)*kk; p.s += (p.ts-p.s)*kk;
-    p.obj.position.copy(p.home).addScaledVector(DRIVE[p.d].dir, p.a); p.obj.position.y += p.y;
+    const p = PARTS[i]; p.obj.position.copy(p.home);
     if (p.ride){ if (p.d === 'x') p.obj.position.x += uMove.value.x*p.ride; else p.obj.position.z += uMove.value.z*p.ride; }
-    if (p.spin) p.spin.rotation.z = p.s;
-  }
-  /* the body goes translucent while parts are going inside it */
-  const xr = here && !hidden ? sg(asmT,1.7,2.3)*(1 - sg(asmT,7.7,8.4)) : 0;
-  xray += (xr - xray)*Math.min(1, 6*dt);
-  const xt = xray > 0.01;
-  if (printedMat.transparent !== xt){ printedMat.transparent = xt; printedMat.needsUpdate = true; }
-  printedMat.opacity = 1 - 0.74*xray;
-
-  /* the camera pulls back for the laid-out parts and closes in as the motors go on */
-  const ce = here && !hidden ? 1 - sg(asmT, 9.6, 11.8) : 0;
-  camE += (ce - camE)*Math.min(1, 2.2*dt);
-
-  const st = here ? asmStepAt(asmT) : 6;
-  if (st !== asmShown){
-    asmShown = st;
-    stepEls.forEach((li,i) => { li.classList.toggle('cur', i === st); li.classList.toggle('done', i < st); });
   }
 }
 
@@ -2499,11 +2428,6 @@ function putLabel(e, obj, x, y, z, alpha){
   e.style.transform = 'translate(' + ((_lp.x*0.5+0.5)*window.innerWidth).toFixed(1) + 'px,' +
                                      ((-_lp.y*0.5+0.5)*window.innerHeight).toFixed(1) + 'px)';
 }
-const ASM_LBL = {nut:['M3 nut', 24], washer:['M3 washer', 74], cap:['Coupler cap', 24], lscrew:['M3 × 16 lead screw', 49],
-                 cup:['Coupler cup', 24], motor:['28BYJ-48 motor', 54], mscrew:['M3 screws', 22]};
-const asmLabels = [];
-PARTS.forEach(p => { if (p.d !== ASM_LABEL_DRIVE || asmLabels.some(l => l.p.kind === p.kind)) return;
-  asmLabels.push({p, el:mkLabel(ASM_LBL[p.kind][0], ASM_LBL[p.kind][1]), on:0}); });
 const FLEX_LBL = [
   {el:mkLabel('Platform · moves', 26),        at:() => [HOLDER.x + uMove.value.x, HOLDER.y, HOLDER.z + uMove.value.z]},
   {el:mkLabel('Blades · bend', 30),           at:() => FLEX_BLADE},
@@ -2514,13 +2438,6 @@ const FLEX_LBL = [
 let flexPhase = 0;
 function updateLabels(dt){
   scene.updateMatrixWorld(); camera.updateMatrixWorld();
-  const st = active === PRINT_CH ? asmStepAt(asmT) : 6, want = STEP_PARTS[st] || [];
-  const kk = Math.min(1, 7*dt);
-  asmLabels.forEach(l => {
-    l.on += ((want.indexOf(l.p.kind) >= 0 && hw.visible ? 1 : 0) - l.on)*kk;
-    const c = l.p.c, d = DRIVE[l.p.d].dir;
-    putLabel(l.el, hw, c.x + d.x*l.p.a, c.y + l.p.y + 4, c.z + d.z*l.p.a, l.on);
-  });
   FLEX_LBL.forEach(l => {
     const q = l.at();
     if (l.drive != null) l.el.classList.toggle('on', flexPhase === 2 || flexPhase === l.drive);
@@ -2658,7 +2575,7 @@ document.querySelectorAll('.panel').forEach(p => io.observe(p));
 
 /* ════════ PRINT REVEAL ════════ */
 let printT = -1;
-function startPrint(){ if (!reduce && ASM_PIN < 0) printT = 0; }
+function startPrint(){ if (!reduce) printT = 0; }
 
 /* ════════ ORBIT ════════ */
 let dragging = false, px = 0, py = 0;
@@ -2696,7 +2613,6 @@ const _c = new THREE.Color(), _sph = new THREE.Spherical(),
       _v = new THREE.Vector3(), _r = new THREE.Vector3(), _up = new THREE.Vector3(0,1,0);
 let last = performance.now();
 const STD = [];
-const _as = new THREE.Vector3(), ASM_PULL = 0.30, ASM_SHIFT = [26, 0, 44];
 /* ?hq in the URL keeps full quality regardless, for captures */
 const gov = {n: /[?&]hq\b/.test(location.search) ? -1 : 0, sum: 0};
 
@@ -2787,13 +2703,12 @@ function tick(now){
 
   /* ---- state line ---- */
   if (printing)        rmEl.textContent = 'Printing';
-  else if (active === PRINT_CH && asmT < ASM_END - 0.2) rmEl.textContent = asmT < 2.3 ? 'Parts laid out' : 'Assembling';
   else if (mode === 'couple') rmEl.textContent = PHASES[cPhase] + (cPhase === 4 ? ' · ' + (cP < 0 ? '−' : '') + Math.abs(cP).toFixed(2) + ' dB' : '');
   else if (mode === 'litho') rmEl.textContent = done ? 'Die complete' : (exposing ? 'Exposing' : (phase === 1 ? 'Settling' : 'Stepping'));
   else if (mode === 'seek' && S.move > 0.5) rmEl.textContent = 'Seeking';
   else rmEl.textContent = S.move > 0.5 ? (mode === 'flex' ? ['X drive','Y drive','X + Y'][flexPhase] : 'Flexing') : 'Idle';
 
-  updateAsm(dt, printing);
+  updateHardware(dt, printing);
 
   ghostMat.opacity = S.ghost * 0.6;
   crossMat.opacity = Math.max(0, S.move-0.5) * 0.7 * (1-S.beam) * (1-S.fiber);
@@ -2909,14 +2824,9 @@ function tick(now){
   _sph.theta -= orb.az;
   _sph.phi = Math.max(0.10, Math.min(Math.PI-0.10, _sph.phi + orb.el));
   _v.setFromSpherical(_sph);
-  if (camE > 0.002) _v.multiplyScalar(1 + ASM_PULL*camE);
   camera.position.copy(S.look).add(_v);
 
   const look = _r.copy(S.look);
-  if (camE > 0.002){
-    _as.set(ASM_SHIFT[0], ASM_SHIFT[1], ASM_SHIFT[2]).multiplyScalar(camE).applyAxisAngle(_up, root.rotation.y);
-    camera.position.add(_as); look.add(_as);
-  }
   if (panOn() && Math.abs(S.pan) > 0.01){
     const dist = _v.length();
     _v.copy(camera.position).sub(S.look).cross(_up);
