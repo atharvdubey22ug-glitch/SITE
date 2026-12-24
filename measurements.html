@@ -60,9 +60,11 @@ figcaption b{font-size:12px;color:var(--ink);}
 #all{display:flex;gap:2px;align-items:flex-end;height:150px;margin-top:18px;border-bottom:2px solid var(--edge);}
 #all i{flex:1;background:#963D97;}#all i:nth-child(-n+11){background:#009DDC;}
 .allx{display:flex;justify-content:space-between;font-size:11px;color:var(--soft);padding-top:5px;}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px;}
+.setup{margin-bottom:38px;}
+.setup>div{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.setup img{display:block;width:100%;height:auto;border:2px solid var(--edge);}
 li{margin:0 0 8px 1.1em;}
-@media(max-width:820px){.views,.cols{grid-template-columns:1fr;}.facts{grid-template-columns:1fr 1fr;}.facts div:nth-child(2){border-right:0;}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line);}
+@media(max-width:820px){.views,.setup>div{grid-template-columns:1fr;}.facts{grid-template-columns:1fr 1fr;}.facts div:nth-child(2){border-right:0;}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line);}
   .panel{padding:12px;box-shadow:5px 5px 0 var(--edge);}#bars,#nums{gap:4px;}#bars button span{font-size:10px;}}
 </style>
 </head>
@@ -121,18 +123,21 @@ li{margin:0 0 8px 1.1em;}
   <div class="mono allx"><span>1</span><span>Command number</span><span data-alln></span></div>
 </section>
 
-<section class="cols">
+<section class="setup">
+  <h2>The test setup</h2>
+  <div>
+    <figure><img src="./measurements/setup-microscope.webp" width="980" height="710" loading="lazy" alt="The printed stage mounted on an Olympus microscope, wired to its driver, with the bar pattern on a laptop screen"><figcaption>The stage on a lab microscope, with the bar pattern on the laptop.</figcaption></figure>
+    <figure><img src="./measurements/setup-front.webp" width="1220" height="884" loading="lazy" alt="Front view of the microscope with the stage motor, driver board and camera laptop"><figcaption>From the front: the stage, its driver board and the live camera view.</figcaption></figure>
+    <figure><img src="./measurements/setup-controller.webp" width="860" height="623" loading="lazy" alt="Stage controller software on a laptop, showing a count of 180 moves"><figcaption>The controller sends each move and counts it. Distances on its screen are calculated, not measured.</figcaption></figure>
+  </div>
+</section>
+
+<section style="max-width:46em">
   <div><h2>How it was measured</h2><ul>
     <li>A camera on a microscope with a 50x objective filmed a patterned chip fixed to the stage, at 20 frames per second.</li>
     <li>The scale comes from the pattern, taking the gap between bars as 4&nbsp;&micro;m. On that basis one camera pixel covers <span data-px></span>.</li>
     <li>The motion was measured twice by different methods: first in Tracker, then by matching whole image regions. The total travel agreed to within <span data-agree></span>.</li>
     <li>Each step is the difference between the settled positions before and after a command.</li>
-  </ul></div>
-  <div><h2>What to keep in mind</h2><ul>
-    <li>This is one recording of one stage. Results can vary between builds.</li>
-    <li>All moves here go in the same direction. Reversing direction loses some motion.</li>
-    <li>Just before each move the stage dips back briefly, and you can see it in the recording.</li>
-    <li>These are camera measurements. They have not yet been confirmed with an interferometer.</li>
   </ul><p style="margin-top:14px"><a href="#" id="csv">Download the measurements (CSV)</a></p></div>
 </section>
 </main>
